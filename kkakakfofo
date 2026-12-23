@@ -462,7 +462,9 @@ function Library:CreateWindow(options)
         IsCompact = viewport.X < 850 or viewport.Y < 500
 
         if IsCompact then
-            MainFrame.Size = UDim2.new(1, -16, 1, -90)
+            -- Smaller phone window: keep clear margins and reduce the tall full-screen layout.
+            -- The content remains scrollable inside the compact window.
+            MainFrame.Size = UDim2.new(0.90, 0, 0.72, 0)
             MainScale.Scale = 1
 
             -- Keep the title and window controls in the top bar; move global search below the tabs.
@@ -489,10 +491,10 @@ function Library:CreateWindow(options)
 
             NotifContainer.Size = UDim2.new(0, math.max(180, math.min(300, viewport.X - 20)), 1, -20)
             NotifContainer.Position = UDim2.new(1, -math.max(190, math.min(310, viewport.X - 10)), 0, 10)
-            InfoCard.Size = UDim2.new(1, -24, 0, math.clamp(viewport.Y - 160, 220, 340))
+            InfoCard.Size = UDim2.new(0.90, 0, 0, math.clamp(viewport.Y - 220, 180, 260))
 
             if PopupCard then
-                PopupCard.Size = UDim2.new(1, -24, 0, 160)
+                PopupCard.Size = UDim2.new(0.88, 0, 0, 145)
             end
             if PopupYesBtn and PopupNoBtn then
                 PopupYesBtn.Size = UDim2.new(0.5, -15, 0, 36)
